@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>项目详情</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .detail-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .detail-header {
+      padding: 24px var(--space-md);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(20px);
+      z-index: 10;
+    }
+    .detail-back {
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--text-light);
+      transition: color 0.3s;
+    }
+    .detail-back:hover { color: var(--text); }
+
+    .detail-body {
+      flex: 1;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-md);
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* ===== Gallery ===== */
+    .detail-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .detail-gallery-item {
+      aspect-ratio: 16 / 10;
+      background: var(--bg-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 300;
+      color: #d5d5d0;
+      position: relative;
+      overflow: hidden;
+    }
+    .detail-gallery-label {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      background: rgba(255,255,255,0.85);
+      padding: 4px 10px;
+    }
+
+    /* ===== Info ===== */
+    .detail-info {
+      position: sticky;
+      top: 96px;
+    }
+    .detail-tag {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 12px;
+    }
+    .detail-name {
+      font-size: 32px;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+      margin-bottom: 28px;
+      line-height: 1.2;
+    }
+    .detail-desc {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #666;
+      font-weight: 300;
+    }
+    .detail-meta {
+      margin-top: 28px;
+      display: flex;
+      gap: 40px;
+    }
+    .detail-meta-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
+    .detail-meta-value {
+      margin-top: 4px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .detail-body {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+      }
+      .detail-info {
+        position: static;
+        order: -1;
+      }
+      .detail-name { font-size: 24px; }
+    }
+  </style>
+</head>
+<body class="detail-page">
+
+  <header class="detail-header">
+    <a href="index.html" class="detail-back">← 返回作品集</a>
+    <span style="font-size:11px;letter-spacing:0.15em;color:var(--text-muted)">PROJECT DETAIL</span>
+  </header>
+
+  <div class="detail-body">
+    <div class="detail-gallery" id="detailGallery"></div>
+    <div class="detail-info">
+      <div class="detail-tag" id="detailTag">—</div>
+      <h1 class="detail-name" id="detailName">—</h1>
+      <p class="detail-desc" id="detailDesc">—</p>
+      <div class="detail-meta">
+        <div class="detail-meta-item">
+          <div class="detail-meta-label">位置</div>
+          <div class="detail-meta-value" id="detailLocation">—</div>
+        </div>
+        <div class="detail-meta-item">
+          <div class="detail-meta-label">年份</div>
+          <div class="detail-meta-value" id="detailYear">—</div>
+        </div>
+        <div class="detail-meta-item">
+          <div class="detail-meta-label">面积</div>
+          <div class="detail-meta-value" id="detailArea">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var id = parseInt(params.get('id')) || 1;
+
+      var projects = [
+        {
+          name: '山水美术馆',
+          tag: '文化建筑',
+          desc: '美术馆坐落于山水之间，以简约的几何形态对话自然景观。建筑主体采用清水混凝土与大面积玻璃幕墙，让室内展览空间与外部山水景致相互渗透。流线型的观展动线引导访客在艺术与自然之间穿行，营造沉浸式的文化体验。',
+          location: '浙江·杭州',
+          year: '2024',
+          area: '4,200 m²'
+        },
+        {
+          name: '城市图书馆',
+          tag: '公共建筑',
+          desc: '图书馆以开放的姿态嵌入城市肌理，层层退台形成空中花园，为市民提供阅读与交流的多层次公共空间。内部采用模数化书架与灵活隔断，适应未来藏书与功能的变化需求。自然采光井贯穿各层，将光线引入深处。',
+          location: '广东·深圳',
+          year: '2023',
+          area: '8,600 m²'
+        },
+        {
+          name: '湖畔住宅',
+          tag: '住宅设计',
+          desc: '住宅依湖而建，以水平延展的体量融入湖岸线。大面积落地窗将湖景引入室内，木质格栅与石材墙面形成温暖而克制的材质对话。内向庭院为居住者提供私密的户外空间，实现自然与居住的和谐共生。',
+          location: '江苏·苏州',
+          year: '2024',
+          area: '380 m²'
+        },
+        {
+          name: '创意办公园区',
+          tag: '商业建筑',
+          desc: '办公园区打破传统写字楼模式，以低密度聚落形态组织工作空间。建筑群之间由连廊与庭院连接，鼓励跨团队的偶遇与交流。外立面采用再生砖与竖向格栅，兼顾遮阳与视觉韵律，回应低碳建造理念。',
+          location: '上海·杨浦',
+          year: '2022',
+          area: '22,000 m²'
+        },
+        {
+          name: '海滨文化中心',
+          tag: '文化建筑',
+          desc: '文化中心面朝大海，以雕塑般的曲线屋顶呼应海浪形态。内部包含剧场、展厅与艺术工坊，灵活的空间组合可适应多种文化活动。耐候钢与玻璃的组合赋予建筑随时间变化的生命力。',
+          location: '海南·三亚',
+          year: '2023',
+          area: '5,100 m²'
+        },
+        {
+          name: '山间度假酒店',
+          tag: '酒店设计',
+          desc: '酒店藏于山谷之中，客房单元以独立小屋形态散落于坡地之上，通过蜿蜒步道连接。每间客房拥有独特的山景视角，就地取材的石墙与木屋顶让建筑谦逊地融入山林环境。',
+          location: '云南·丽江',
+          year: '2024',
+          area: '6,800 m²'
+        },
+        {
+          name: '城市综合体',
+          tag: '商业建筑',
+          desc: '综合体以垂直街道的概念组织商业、办公与居住功能，中庭作为公共核心连接各业态。外立面采用双层表皮系统，内层为高效幕墙，外层为参数化穿孔板，在节能与表达之间取得平衡。',
+          location: '四川·成都',
+          year: '2025',
+          area: '45,000 m²'
+        },
+        {
+          name: '生态公园展厅',
+          tag: '景观建筑',
+          desc: '展厅轻盈地置于湿地公园入口，以架空姿态减少对场地的干预。环形坡道引导访客从地面缓缓上升至观景平台，在行进中体验湿地生态。再生木材与透水铺装贯彻可持续设计策略。',
+          location: '湖北·武汉',
+          year: '2023',
+          area: '1,200 m²'
+        }
+      ];
+
+      var p = projects[(id - 1) % projects.length];
+
+      document.getElementById('detailName').textContent = p.name;
+      document.getElementById('detailTag').textContent = p.tag;
+      document.getElementById('detailDesc').textContent = p.desc;
+      document.getElementById('detailLocation').textContent = p.location;
+      document.getElementById('detailYear').textContent = p.year;
+      document.getElementById('detailArea').textContent = p.area;
+      document.title = p.name + ' — 项目详情';
+
+      // Build image gallery
+      var galleryItems = [
+        { label: 'Exterior / 外观', icon: '01' },
+        { label: 'Interior / 室内', icon: '02' },
+        { label: 'Site Plan / 总平面图', icon: '03' },
+        { label: 'Floor Plan / 平面图', icon: '04' },
+        { label: 'Section / 剖面图', icon: '05' },
+        { label: 'Elevation / 立面图', icon: '06' }
+      ];
+
+      var gallery = document.getElementById('detailGallery');
+      galleryItems.forEach(function (item) {
+        var div = document.createElement('div');
+        div.className = 'detail-gallery-item';
+        div.innerHTML =
+          '<span>' + item.icon + '</span>' +
+          '<span class="detail-gallery-label">' + item.label + '</span>';
+        gallery.appendChild(div);
+      });
+    })();
+  </script>
+
+</body>
+</html>
